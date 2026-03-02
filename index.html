@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinis Nova Business Plan Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Fade in animation for tabs */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white p-6 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Cinis Nova Business Plan</h1>
+                <p class="text-slate-400 text-sm mt-1">Strategic Option Analysis & Financial Modeling</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex overflow-x-auto no-scrollbar">
+            <button id="btn-tab-options" onclick="showTab('options')" class="flex items-center space-x-2 px-6 py-4 font-medium transition-colors text-blue-600 border-b-2 border-blue-600 shrink-0">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span>Plant Options</span>
+            </button>
+            <button id="btn-tab-business" onclick="showTab('business')" class="flex items-center space-x-2 px-6 py-4 font-medium transition-colors text-slate-500 hover:text-slate-800 shrink-0">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                <span>Business Case & Calculator</span>
+            </button>
+            <button id="btn-tab-strategy" onclick="showTab('strategy')" class="flex items-center space-x-2 px-6 py-4 font-medium transition-colors text-slate-500 hover:text-slate-800 shrink-0">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+                <span>Company Strategy</span>
+            </button>
+            <button id="btn-tab-jv" onclick="showTab('jv')" class="flex items-center space-x-2 px-6 py-4 font-medium transition-colors text-slate-500 hover:text-slate-800 shrink-0">
+                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                <span>JV Scenarios</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto p-6 mt-4 relative min-h-[600px]">
+
+        <!-- TAB: PLANT OPTIONS -->
+        <div id="tab-options" class="space-y-6 fade-in block">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Plant Concept Analysis</h2>
+                <p class="text-slate-600">Comparison of integration strategies for the Ash Plant.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Vertical Plant -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-blue-50 border-b border-blue-100 p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Vertical Plant</h3>
+                        <p class="text-sm text-blue-800 leading-relaxed">Integrated next to the fly ash silo as a 'vertical' process flow. Utilizes minimum footprint and minimizes the need for conveyors. Ash is diverted with the same line to station silo, with a diversion to Ash plant.</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-green-900">Benefits</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Lower equipment cost</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Large ash storage silo not needed (same feed with main silo)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Integration next to Ash silo minimizes interconnections to the plant</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">No bulk ash transportation needed</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Conveyor lengths minimized (Z-conveyors not needed)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Ash taken to process is still warm, making process more reactive</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Permitting likely easier (essentially a plant modification)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Flue gas dryer option feasible</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-amber-900">Challenges</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Integration to Station fire alarm, firefighting, security, etc. required</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Integration to plant DCS for controls likely required (critical knowledge shared)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Strict compliance to all station safety and security rules</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Structuring agreement for 'asset within an asset' with different ownership</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Managing personnel inside the station and O&M by station folks</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Maintenance access and maintenance at height in general</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-red-900">Disadvantages</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Solution for one boiler unit only; difficult to integrate ash from others</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Not scalable, limited to the capacity of the attached boiler</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Lower modularization degree (tailored structures needed)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Aggregate needs to be transported to laydown outside plant area</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Further processing (e.g., bricks) requires a facility elsewhere</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Large structural steel required</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Independent Plant -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-emerald-50 border-b border-emerald-100 p-6">
+                        <h3 class="text-xl font-bold text-emerald-900 mb-2">Independent Plant</h3>
+                        <p class="text-sm text-emerald-800 leading-relaxed">Independent Ash Plant built inside an existing building or inside a new building within the Station Area.</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-green-900">Benefits</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Flexibility for layout planning and expansion</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Ash delivery from other power stations easier to manage</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Aggregate storage and future handling integrated into facility</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Modular process solution (copy plants/replicates for future)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Expansion with parallel line and integrated systems possible</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-amber-900">Challenges</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Utilities connection with longer distances</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Potentially more complex permitting</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3 flex items-center space-x-2 text-red-900">Disadvantages</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Higher equipment cost with longer conveyors</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Higher building cost (if old building cannot be utilized)</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Ash bulk transport required from station to the ash plant</span></li>
+                                <li class="flex items-start space-x-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i><span class="leading-relaxed">Larger Ash receiving silos required</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: BUSINESS CASE -->
+        <div id="tab-business" class="space-y-8 fade-in hidden">
+            <!-- Header Info -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Revenue Streams per Ton</h2>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-lg bg-blue-50 text-blue-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider mb-1 opacity-80">Disposal Avoidance</h4>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-xl font-bold">900 - 1,100</span><span class="text-sm font-medium opacity-80">SEK/t</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg bg-emerald-50 text-emerald-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider mb-1 opacity-80">LWA Sales Revenue</h4>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-xl font-bold">600 - 900</span><span class="text-sm font-medium opacity-80">SEK/t</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg bg-indigo-50 text-indigo-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider mb-1 opacity-80">CO2 Credits</h4>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-xl font-bold">127 - 510</span><span class="text-sm font-medium opacity-80">SEK/t</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <span class="font-medium text-slate-600">Total Unit Revenue Potential:</span>
+                        <span class="text-xl font-bold text-slate-800">1,627 - 2,510 SEK/t</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-6 rounded-xl shadow-sm flex flex-col justify-center relative overflow-hidden">
+                    <i data-lucide="calculator" class="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 text-white"></i>
+                    <h3 class="text-lg font-medium text-slate-300 mb-1">Estimated CAPEX</h3>
+                    <div class="text-4xl font-bold mb-4">8.7 <span class="text-xl font-normal text-slate-400">MEUR</span></div>
+                    <p class="text-sm text-slate-400">Includes operating capital.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Calculator -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="border-b border-slate-200 p-6 bg-slate-50 flex items-center justify-between flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Financial Projection Calculator</h3>
+                        <p class="text-sm text-slate-500">Adjust plant capacity to estimate annual financials.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <label class="text-sm font-medium text-slate-600">Capacity (tons/a):</label>
+                        <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-md border border-slate-300">
+                            <input id="input-capacity-number" type="number" value="50000" oninput="updateBusinessCalc(this.value)" class="w-24 outline-none font-bold text-slate-800 text-right" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <input id="input-capacity-range" type="range" min="10000" max="100000" step="5000" value="50000" oninput="updateBusinessCalc(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mb-8" />
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Revenue Projection -->
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-slate-800 border-b pb-2">Annual Revenue Potential</h4>
+                            <div class="flex justify-between items-center p-3 rounded bg-blue-50/50">
+                                <span class="text-slate-600">Low Case Revenue</span>
+                                <span id="calc-rev-low" class="font-bold text-slate-800">81.35 MSEK</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 rounded bg-emerald-50/50">
+                                <span class="text-slate-600">High Case Revenue</span>
+                                <span id="calc-rev-high" class="font-bold text-slate-800">125.50 MSEK</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 rounded bg-slate-50">
+                                <span class="text-slate-600 text-sm">Of which is Avoidance Cost (avg)</span>
+                                <span id="calc-avoid" class="font-medium text-slate-500 text-sm">~50.0 MSEK</span>
+                            </div>
+                        </div>
+
+                        <!-- OPEX Projection -->
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-slate-800 border-b pb-2">Annual OPEX</h4>
+                            <div class="flex justify-between items-center p-3 rounded bg-slate-50">
+                                <span class="text-slate-600">Fixed: Utilities & Labour</span>
+                                <span class="font-medium text-slate-800">8.20 MSEK</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 rounded bg-slate-50">
+                                <span class="text-slate-600">Variable: Binder (350 SEK/t)</span>
+                                <span id="calc-opex-var" class="font-medium text-slate-800">17.50 MSEK</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 rounded bg-amber-50/50 border border-amber-100">
+                                <span class="font-semibold text-amber-900">Total OPEX</span>
+                                <span id="calc-opex-total" class="font-bold text-amber-900">25.70 MSEK</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Margin indicator -->
+                    <div class="mt-8 p-4 bg-slate-900 rounded-lg flex items-center justify-between text-white">
+                        <span class="font-medium">Estimated Gross Margin (Low - High)</span>
+                        <span id="calc-margin" class="text-xl font-bold text-emerald-400">55.7 - 99.8 MSEK</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Data Note -->
+            <div class="flex items-start space-x-3 text-sm text-slate-500 bg-white p-4 rounded-lg border border-slate-200">
+                <i data-lucide="info" class="w-5 h-5 shrink-0 text-blue-500"></i>
+                <p>* LWA price assumed based on pricing in Sweden: Expanded Clay (LECA) 1,000–1,800 SEK/ton, Foamed Glass Aggregate 700–1,200 SEK/ton, Recycled LWA 500–1,000 SEK/ton. CO2 Credit calculation assumes absorption 0.2t/t LWA, Abatement 0.6t/t LWA at 60 EUR/ton.</p>
+            </div>
+        </div>
+
+        <!-- TAB: STRATEGY -->
+        <div id="tab-strategy" class="space-y-8 fade-in hidden">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Company Establishment Strategy</h2>
+                <p class="text-slate-600">Comparison of the Licensing vs Joint Venture approaches.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Licensing Approach -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
+                    <div class="p-6 border-b border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Licensing Approach</h3>
+                            <p class="text-sm text-slate-500">Exclusive 15-year agreement for Scandinavia & Baltics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex-grow space-y-4">
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Branding & Identity</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Products carry Nu-Rock brand; Business operates under Cinis Nova name. Exclusively Nu-Rock process.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Financials</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">License fee due 60 days post-FID (20% at FID, 60% pre-operation). Annual fee is xx% of profit (3-year rolling avg). Binder price indexed with ceiling.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Responsibilities</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed"><strong>Nu-Rock:</strong> Supply binder, tech support, design review.<br/><strong>Cinis Nova:</strong> Project ID, execution, funding, operation, and sales.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Protections</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Nu-Rock guarantees exclusivity in region. Insolvency protections for Cinis Nova to continue usage. Break-up clause included.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JV Approach -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col">
+                    <div class="p-6 border-b border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+                            <i data-lucide="handshake" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Joint Venture Approach</h3>
+                            <p class="text-sm text-slate-500">Cinis Nova (xx%) & Nu-Rock (xx%) forming Nu-Rock North Europe</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex-grow space-y-4">
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Governance & Identity</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Products carry Nu-Rock brand. Business operates as "Nu-Rock North Europe". Nu-Rock controls board (Chairman), Cinis Nova appoints CEO/Ops.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Financials & Capital</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Initial equity kept low. Joint funding efforts, but Cinis Nova leads development and funding arrangements.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Responsibilities</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed"><strong>JV Company:</strong> Sources binder for region.<br/><strong>Cinis Nova:</strong> Execution, local market know-how.<br/><strong>Nu-Rock:</strong> Tech know-how, design review.</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4 border border-slate-100">
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">Mandatory Joint Decisions</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">Change in ownership, Dividend distribution, New Investment Decisions, Product Strategy, Business development approach.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Diagram -->
+            <div class="mt-8 bg-slate-900 rounded-xl p-8 text-white shadow-lg overflow-hidden relative">
+                <h3 class="text-xl font-bold mb-6">Execution & Funding Workflow</h3>
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
+                    <div class="relative flex flex-col bg-slate-800 border-slate-700 border p-4 rounded-xl w-full md:w-48 shrink-0 shadow-sm">
+                        <span class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-white text-slate-900 font-bold flex items-center justify-center text-sm shadow-md">1</span>
+                        <h4 class="font-bold mb-2 text-sm">Initial Agreements</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">JVA (with Utility)<br/>License Agreement</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="hidden md:block w-6 h-6 text-slate-500 shrink-0"></i>
+                    
+                    <div class="relative flex flex-col bg-slate-800 border-slate-700 border p-4 rounded-xl w-full md:w-48 shrink-0 shadow-sm">
+                        <span class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-white text-slate-900 font-bold flex items-center justify-center text-sm shadow-md">2</span>
+                        <h4 class="font-bold mb-2 text-sm">Project Prep</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">FEED, Scoping<br/>Project Agreements<br/>Land lease</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="hidden md:block w-6 h-6 text-slate-500 shrink-0"></i>
+
+                    <div class="relative flex flex-col bg-slate-800 border-slate-700 border p-4 rounded-xl w-full md:w-48 shrink-0 shadow-sm">
+                        <span class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-white text-slate-900 font-bold flex items-center justify-center text-sm shadow-md">3</span>
+                        <h4 class="font-bold mb-2 text-sm">Commercials</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Off-take / Products<br/>Financing Agreement</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="hidden md:block w-6 h-6 text-slate-500 shrink-0"></i>
+
+                    <div class="relative flex flex-col bg-blue-600 border-blue-500 border p-4 rounded-xl w-full md:w-48 shrink-0 shadow-sm">
+                        <span class="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-white text-slate-900 font-bold flex items-center justify-center text-sm shadow-md">4</span>
+                        <h4 class="font-bold mb-2 text-sm">Execution</h4>
+                        <p class="text-xs text-blue-100 leading-relaxed">Final Investment Decision<br/>Project Execution<br/>Operation</p>
+                    </div>
+                </div>
+
+                <!-- Funding lines -->
+                <div class="mt-8 pt-6 border-t border-slate-700 flex flex-wrap gap-4 text-sm font-medium text-slate-300">
+                    <span class="bg-slate-800 px-3 py-1.5 rounded-md flex items-center"><span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span> Shareholder Loan (from Utility)</span>
+                    <span class="bg-slate-800 px-3 py-1.5 rounded-md flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span> Grant from Gov/EU</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: JV SCENARIOS -->
+        <div id="tab-jv" class="space-y-8 fade-in hidden">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">JV Profit Scenarios & Sensitivity</h2>
+                <p class="text-slate-600">Interactive profit sharing analysis for the Nu-Rock / Cinis Nova Joint Venture (Base: 50,000 ton/a plant).</p>
+            </div>
+
+            <!-- Interactive Splitter -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="border-b border-slate-200 p-6 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Dynamic Profit Split</h3>
+                        <p class="text-sm text-slate-500">Adjust Cinis Nova ownership stake to see the profit distribution.</p>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-white px-4 py-2 rounded-lg border border-slate-300 shadow-sm">
+                        <span class="font-semibold text-blue-600">Cinis Nova: <span class="text-cn-stake">50%</span></span>
+                        <span class="text-slate-300">|</span>
+                        <span class="font-semibold text-purple-600">Nu-Rock: <span class="text-nr-stake">50%</span></span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <input id="input-cn-stake" type="range" min="20" max="80" step="5" value="50" oninput="updateJvCalc(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mb-8" />
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Scenario: Low -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                            <div class="text-center mb-4">
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Low EBITDA</h4>
+                                <div class="text-2xl font-bold text-slate-800 mt-1">115.05 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-blue-700 flex items-center"><div class="w-2 h-2 rounded-full bg-blue-500 mr-2"></div> Cinis Nova</span>
+                                    <span id="card-low-cn" class="font-bold text-slate-800">57.53</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden flex">
+                                    <div id="bar-low-cn" style="width: 50%" class="bg-blue-500 h-full transition-all duration-300"></div>
+                                    <div id="bar-low-nr" style="width: 50%" class="bg-purple-500 h-full transition-all duration-300"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-purple-700 flex items-center"><div class="w-2 h-2 rounded-full bg-purple-500 mr-2"></div> Nu-Rock</span>
+                                    <span id="card-low-nr" class="font-bold text-slate-800">57.53</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scenario: Mid -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                            <div class="text-center mb-4">
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Mid EBITDA</h4>
+                                <div class="text-2xl font-bold text-slate-800 mt-1">137.13 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-blue-700 flex items-center"><div class="w-2 h-2 rounded-full bg-blue-500 mr-2"></div> Cinis Nova</span>
+                                    <span id="card-mid-cn" class="font-bold text-slate-800">68.57</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden flex">
+                                    <div id="bar-mid-cn" style="width: 50%" class="bg-blue-500 h-full transition-all duration-300"></div>
+                                    <div id="bar-mid-nr" style="width: 50%" class="bg-purple-500 h-full transition-all duration-300"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-purple-700 flex items-center"><div class="w-2 h-2 rounded-full bg-purple-500 mr-2"></div> Nu-Rock</span>
+                                    <span id="card-mid-nr" class="font-bold text-slate-800">68.57</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scenario: High -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                            <div class="text-center mb-4">
+                                <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">High EBITDA</h4>
+                                <div class="text-2xl font-bold text-slate-800 mt-1">159.20 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-blue-700 flex items-center"><div class="w-2 h-2 rounded-full bg-blue-500 mr-2"></div> Cinis Nova</span>
+                                    <span id="card-high-cn" class="font-bold text-slate-800">79.60</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden flex">
+                                    <div id="bar-high-cn" style="width: 50%" class="bg-blue-500 h-full transition-all duration-300"></div>
+                                    <div id="bar-high-nr" style="width: 50%" class="bg-purple-500 h-full transition-all duration-300"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-medium text-purple-700 flex items-center"><div class="w-2 h-2 rounded-full bg-purple-500 mr-2"></div> Nu-Rock</span>
+                                    <span id="card-high-nr" class="font-bold text-slate-800">79.60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensitivity Matrix -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden overflow-x-auto">
+                <div class="border-b border-slate-200 p-6 bg-slate-50">
+                   <h3 class="text-xl font-bold text-slate-800">Custom JV Sensitivity Table</h3>
+                   <p class="text-sm text-slate-500">Estimated profit share (MSEK) at different ownership percentages across the EBITDA range.</p>
+                </div>
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-600 uppercase text-xs font-semibold">
+                        <tr>
+                            <th class="px-6 py-4">Ownership Split (CN / NR)</th>
+                            <th class="px-6 py-4">CN Share (Low)</th>
+                            <th class="px-6 py-4">CN Share (Mid)</th>
+                            <th class="px-6 py-4">CN Share (High)</th>
+                            <th class="px-6 py-4 border-l border-slate-200">NR Share (Low)</th>
+                            <th class="px-6 py-4">NR Share (Mid)</th>
+                            <th class="px-6 py-4">NR Share (High)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jv-table-body" class="divide-y divide-slate-100">
+                        <!-- Populated by Javascript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Javascript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Data Models
+        const financialData = {
+            totalRevenue: { low: 1627, high: 2510 }, // SEK/ton
+            opexFixed: { utilities: 3.5, labour: 4.7 }, // MSEK
+            opexVariable: { binder: 350 } // SEK/ton
+        };
+
+        const ebitdaScenarios = { low: 115.05, mid: 137.13, high: 159.20 };
+        const sensitivityStakes = [20, 25, 30, 40, 50, 60, 70, 75, 80];
+
+        // --- Functions ---
+
+        // Tab Switching
+        function showTab(tabId) {
+            // Hide all tabs
+            const tabs = ['options', 'business', 'strategy', 'jv'];
+            tabs.forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+                document.getElementById('tab-' + id).classList.remove('block');
+                
+                // Reset styling on buttons
+                const btn = document.getElementById('btn-tab-' + id);
+                btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-slate-500');
+            });
+
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+            
+            // Set active styling on button
+            const activeBtn = document.getElementById('btn-tab-' + tabId);
+            activeBtn.classList.remove('text-slate-500');
+            activeBtn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+        }
+
+        // Business Case Calculator Logic
+        function updateBusinessCalc(val) {
+            const capacity = Number(val);
+            
+            // Sync inputs
+            document.getElementById('input-capacity-number').value = capacity;
+            document.getElementById('input-capacity-range').value = capacity;
+
+            // Math
+            const revLow = (capacity * financialData.totalRevenue.low) / 1000000;
+            const revHigh = (capacity * financialData.totalRevenue.high) / 1000000;
+            const avoidTotal = (capacity * 1000) / 1000000; // Using avg ~1000 SEK
+            const opexBinder = (capacity * financialData.opexVariable.binder) / 1000000;
+            const opexTotal = financialData.opexFixed.utilities + financialData.opexFixed.labour + opexBinder;
+
+            // Update DOM Elements
+            document.getElementById('calc-rev-low').innerText = revLow.toFixed(2) + ' MSEK';
+            document.getElementById('calc-rev-high').innerText = revHigh.toFixed(2) + ' MSEK';
+            document.getElementById('calc-avoid').innerText = '~' + avoidTotal.toFixed(1) + ' MSEK';
+            
+            document.getElementById('calc-opex-var').innerText = opexBinder.toFixed(2) + ' MSEK';
+            document.getElementById('calc-opex-total').innerText = opexTotal.toFixed(2) + ' MSEK';
+            
+            const marginLow = (revLow - opexTotal).toFixed(1);
+            const marginHigh = (revHigh - opexTotal).toFixed(1);
+            document.getElementById('calc-margin').innerText = marginLow + ' - ' + marginHigh + ' MSEK';
+        }
+
+        // Generate JV Sensitivity Table on Load
+        function renderJvTable() {
+            const tbody = document.getElementById('jv-table-body');
+            tbody.innerHTML = ''; // clear
+
+            sensitivityStakes.forEach(stake => {
+                const nrStake = 100 - stake;
+                
+                const cnLow = (ebitdaScenarios.low * stake / 100).toFixed(2);
+                const cnMid = (ebitdaScenarios.mid * stake / 100).toFixed(2);
+                const cnHigh = (ebitdaScenarios.high * stake / 100).toFixed(2);
+                
+                const nrLow = (ebitdaScenarios.low * nrStake / 100).toFixed(2);
+                const nrMid = (ebitdaScenarios.mid * nrStake / 100).toFixed(2);
+                const nrHigh = (ebitdaScenarios.high * nrStake / 100).toFixed(2);
+
+                const tr = document.createElement('tr');
+                tr.className = 'transition-colors hover:bg-slate-50 jv-table-row';
+                tr.dataset.stake = stake;
+
+                tr.innerHTML = `
+                    <td class="px-6 py-3 font-medium text-slate-800">${stake}% / ${nrStake}%</td>
+                    <td class="px-6 py-3 text-blue-700">${cnLow}</td>
+                    <td class="px-6 py-3 text-blue-700 font-medium">${cnMid}</td>
+                    <td class="px-6 py-3 text-blue-700">${cnHigh}</td>
+                    <td class="px-6 py-3 border-l border-slate-200 text-purple-700">${nrLow}</td>
+                    <td class="px-6 py-3 text-purple-700 font-medium">${nrMid}</td>
+                    <td class="px-6 py-3 text-purple-700">${nrHigh}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // JV Scenarios Calculator Logic
+        function updateJvCalc(val) {
+            const cnStake = Number(val);
+            const nrStake = 100 - cnStake;
+
+            // Sync Header Texts
+            document.querySelectorAll('.text-cn-stake').forEach(el => el.innerText = cnStake + '%');
+            document.querySelectorAll('.text-nr-stake').forEach(el => el.innerText = nrStake + '%');
+
+            // Update Cards
+            ['low', 'mid', 'high'].forEach(scen => {
+                const total = ebitdaScenarios[scen];
+                const cnShare = (total * cnStake) / 100;
+                const nrShare = (total * nrStake) / 100;
+
+                document.getElementById(`card-${scen}-cn`).innerText = cnShare.toFixed(2);
+                document.getElementById(`card-${scen}-nr`).innerText = nrShare.toFixed(2);
+                
+                document.getElementById(`bar-${scen}-cn`).style.width = cnStake + '%';
+                document.getElementById(`bar-${scen}-nr`).style.width = nrStake + '%';
+            });
+
+            // Highlight Table Row
+            document.querySelectorAll('.jv-table-row').forEach(row => {
+                if (parseInt(row.dataset.stake) === cnStake) {
+                    row.classList.add('bg-blue-50/60', 'border-y', 'border-blue-100');
+                } else {
+                    row.classList.remove('bg-blue-50/60', 'border-y', 'border-blue-100');
+                }
+            });
+        }
+
+        // Initialize application state on page load
+        renderJvTable();
+        updateBusinessCalc(50000);
+        updateJvCalc(50);
+        showTab('options');
+
+    </script>
+</body>
+</html>
