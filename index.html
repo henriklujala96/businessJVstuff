@@ -381,32 +381,55 @@
         <div id="tab-jv" class="space-y-8 fade-in hidden">
             <div class="mb-6">
                 <h2 class="text-3xl font-bold text-slate-800 mb-2">JV Profit Scenarios & Sensitivity</h2>
-                <p class="text-slate-600">Interactive profit sharing analysis for the Nu-Rock / Cinis Nova Joint Venture (Base: 50,000 ton/a plant).</p>
+                <p class="text-slate-600">Interactive profit sharing analysis adjusting for Plant Capacity and Ownership Stake.</p>
             </div>
 
             <!-- Interactive Splitter -->
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="border-b border-slate-200 p-6 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-800">Dynamic Profit Split</h3>
-                        <p class="text-sm text-slate-500">Adjust Cinis Nova ownership stake to see the profit distribution.</p>
+                <div class="border-b border-slate-200 p-6 bg-slate-50 flex flex-col md:flex-row gap-8">
+                    
+                    <!-- Capacity Control -->
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800">Plant Capacity</h3>
+                                <p class="text-xs text-slate-500">Tons per annum</p>
+                            </div>
+                            <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-md border border-slate-300 shadow-sm">
+                                <input id="input-jv-capacity-number" type="number" value="50000" oninput="syncJvCapacity(this.value)" class="w-24 outline-none font-bold text-slate-800 text-right" />
+                            </div>
+                        </div>
+                        <input id="input-jv-capacity-range" type="range" min="10000" max="100000" step="5000" value="50000" oninput="syncJvCapacity(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
                     </div>
-                    <div class="flex items-center space-x-4 bg-white px-4 py-2 rounded-lg border border-slate-300 shadow-sm">
-                        <span class="font-semibold text-blue-600">Cinis Nova: <span class="text-cn-stake">50%</span></span>
-                        <span class="text-slate-300">|</span>
-                        <span class="font-semibold text-purple-600">Nu-Rock: <span class="text-nr-stake">50%</span></span>
+
+                    <!-- Vertical Divider (hidden on mobile) -->
+                    <div class="hidden md:block w-px bg-slate-200"></div>
+
+                    <!-- Stake Control -->
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800">Ownership Split</h3>
+                                <p class="text-xs text-slate-500">Cinis Nova / Nu-Rock</p>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-white px-3 py-1.5 rounded-md border border-slate-300 shadow-sm">
+                                <span class="font-semibold text-blue-600"><span class="text-cn-stake">50%</span></span>
+                                <span class="text-slate-300">|</span>
+                                <span class="font-semibold text-purple-600"><span class="text-nr-stake">50%</span></span>
+                            </div>
+                        </div>
+                        <input id="input-cn-stake" type="range" min="20" max="80" step="5" value="50" oninput="syncJvStake(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
                     </div>
+
                 </div>
                 
                 <div class="p-6">
-                    <input id="input-cn-stake" type="range" min="20" max="80" step="5" value="50" oninput="updateJvCalc(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mb-8" />
-
                     <div class="grid md:grid-cols-3 gap-6">
                         <!-- Scenario: Low -->
-                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-sm">
                             <div class="text-center mb-4">
                                 <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Low EBITDA</h4>
-                                <div class="text-2xl font-bold text-slate-800 mt-1">115.05 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                                <div id="card-low-total" class="text-2xl font-bold text-slate-800 mt-1">115.05 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
                             </div>
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center text-sm">
@@ -425,10 +448,10 @@
                         </div>
 
                         <!-- Scenario: Mid -->
-                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-sm">
                             <div class="text-center mb-4">
                                 <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Mid EBITDA</h4>
-                                <div class="text-2xl font-bold text-slate-800 mt-1">137.13 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                                <div id="card-mid-total" class="text-2xl font-bold text-slate-800 mt-1">137.13 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
                             </div>
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center text-sm">
@@ -447,10 +470,10 @@
                         </div>
 
                         <!-- Scenario: High -->
-                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-sm">
                             <div class="text-center mb-4">
                                 <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">High EBITDA</h4>
-                                <div class="text-2xl font-bold text-slate-800 mt-1">159.20 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
+                                <div id="card-high-total" class="text-2xl font-bold text-slate-800 mt-1">159.20 <span class="text-sm font-normal text-slate-500">MSEK</span></div>
                             </div>
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center text-sm">
@@ -475,8 +498,8 @@
             <!-- Sensitivity Matrix -->
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden overflow-x-auto">
                 <div class="border-b border-slate-200 p-6 bg-slate-50">
-                   <h3 class="text-xl font-bold text-slate-800">Custom JV Sensitivity Table</h3>
-                   <p class="text-sm text-slate-500">Estimated profit share (MSEK) at different ownership percentages across the EBITDA range.</p>
+                   <h3 class="text-xl font-bold text-slate-800">Dynamic JV Sensitivity Table</h3>
+                   <p class="text-sm text-slate-500">Estimated profit share (MSEK) at different ownership percentages reflecting the selected capacity.</p>
                 </div>
                 <table class="w-full text-sm text-left">
                     <thead class="bg-slate-100 text-slate-600 uppercase text-xs font-semibold">
@@ -511,7 +534,6 @@
             opexVariable: { binder: 350 } // SEK/ton
         };
 
-        const ebitdaScenarios = { low: 115.05, mid: 137.13, high: 159.20 };
         const sensitivityStakes = [20, 25, 30, 40, 50, 60, 70, 75, 80];
 
         // --- Functions ---
@@ -568,24 +590,24 @@
             document.getElementById('calc-margin').innerText = marginLow + ' - ' + marginHigh + ' MSEK';
         }
 
-        // Generate JV Sensitivity Table on Load
-        function renderJvTable() {
+        // Generate JV Sensitivity Table Dynamically
+        function renderJvTable(currentEbitda, currentStake) {
             const tbody = document.getElementById('jv-table-body');
             tbody.innerHTML = ''; // clear
 
             sensitivityStakes.forEach(stake => {
                 const nrStake = 100 - stake;
                 
-                const cnLow = (ebitdaScenarios.low * stake / 100).toFixed(2);
-                const cnMid = (ebitdaScenarios.mid * stake / 100).toFixed(2);
-                const cnHigh = (ebitdaScenarios.high * stake / 100).toFixed(2);
+                const cnLow = (currentEbitda.low * stake / 100).toFixed(2);
+                const cnMid = (currentEbitda.mid * stake / 100).toFixed(2);
+                const cnHigh = (currentEbitda.high * stake / 100).toFixed(2);
                 
-                const nrLow = (ebitdaScenarios.low * nrStake / 100).toFixed(2);
-                const nrMid = (ebitdaScenarios.mid * nrStake / 100).toFixed(2);
-                const nrHigh = (ebitdaScenarios.high * nrStake / 100).toFixed(2);
+                const nrLow = (currentEbitda.low * nrStake / 100).toFixed(2);
+                const nrMid = (currentEbitda.mid * nrStake / 100).toFixed(2);
+                const nrHigh = (currentEbitda.high * nrStake / 100).toFixed(2);
 
                 const tr = document.createElement('tr');
-                tr.className = 'transition-colors hover:bg-slate-50 jv-table-row';
+                tr.className = `transition-colors hover:bg-slate-50 jv-table-row ${stake === currentStake ? 'bg-blue-50/60 border-y border-blue-100' : ''}`;
                 tr.dataset.stake = stake;
 
                 tr.innerHTML = `
@@ -601,10 +623,32 @@
             });
         }
 
-        // JV Scenarios Calculator Logic
-        function updateJvCalc(val) {
-            const cnStake = Number(val);
+        // Sync functions to handle inputs cleanly
+        function syncJvCapacity(val) {
+            document.getElementById('input-jv-capacity-number').value = val;
+            document.getElementById('input-jv-capacity-range').value = val;
+            updateJvCalc();
+        }
+
+        function syncJvStake(val) {
+            document.getElementById('input-cn-stake').value = val;
+            updateJvCalc();
+        }
+
+        // JV Scenarios Core Calculator Logic
+        function updateJvCalc() {
+            // Read active values from DOM
+            const capacity = Number(document.getElementById('input-jv-capacity-number').value);
+            const cnStake = Number(document.getElementById('input-cn-stake').value);
             const nrStake = 100 - cnStake;
+
+            // Scale EBITDA based on 50,000 ton base scenario
+            const scaleFactor = capacity / 50000;
+            const currentEbitda = { 
+                low: 115.05 * scaleFactor, 
+                mid: 137.13 * scaleFactor, 
+                high: 159.20 * scaleFactor 
+            };
 
             // Sync Header Texts
             document.querySelectorAll('.text-cn-stake').forEach(el => el.innerText = cnStake + '%');
@@ -612,31 +656,27 @@
 
             // Update Cards
             ['low', 'mid', 'high'].forEach(scen => {
-                const total = ebitdaScenarios[scen];
+                const total = currentEbitda[scen];
                 const cnShare = (total * cnStake) / 100;
                 const nrShare = (total * nrStake) / 100;
 
+                // Update text elements
+                document.getElementById(`card-${scen}-total`).innerHTML = total.toFixed(2) + ' <span class="text-sm font-normal text-slate-500">MSEK</span>';
                 document.getElementById(`card-${scen}-cn`).innerText = cnShare.toFixed(2);
                 document.getElementById(`card-${scen}-nr`).innerText = nrShare.toFixed(2);
                 
+                // Update visual bars
                 document.getElementById(`bar-${scen}-cn`).style.width = cnStake + '%';
                 document.getElementById(`bar-${scen}-nr`).style.width = nrStake + '%';
             });
 
-            // Highlight Table Row
-            document.querySelectorAll('.jv-table-row').forEach(row => {
-                if (parseInt(row.dataset.stake) === cnStake) {
-                    row.classList.add('bg-blue-50/60', 'border-y', 'border-blue-100');
-                } else {
-                    row.classList.remove('bg-blue-50/60', 'border-y', 'border-blue-100');
-                }
-            });
+            // Re-render Sensitivity Table
+            renderJvTable(currentEbitda, cnStake);
         }
 
         // Initialize application state on page load
-        renderJvTable();
         updateBusinessCalc(50000);
-        updateJvCalc(50);
+        updateJvCalc();
         showTab('options');
 
     </script>
